@@ -79,82 +79,58 @@
 
       <!-- STAGE 1: ANIMATED OPENING LOGO & LIGHTBULB ECOSYSTEM SHOWCASE -->
       <div id="entrance-showcase" class="entrance-showcase">
-        <!-- Entrance-Only Realistic Background Aura: Well-Dressed Sponsor & 20-Year-Old Student Walking & Discussing -->
+        <!-- Entrance-Only Neat Background Aura: Well-Dressed Sponsor & 20-Year-Old Student Walking & Discussing -->
         <div class="entrance-duo-aura-layer" aria-hidden="true">
-          <svg viewBox="0 0 900 540" class="entrance-duo-aura-svg" preserveAspectRatio="xMidYMid meet">
+          <svg viewBox="0 0 900 520" class="entrance-duo-aura-svg" preserveAspectRatio="xMidYMid meet">
             <defs>
-              <!-- Wide Atmospheric Backlight Behind Duo -->
-              <radialGradient id="duo-aura-halo" cx="50%" cy="48%" r="46%">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.30" />
-                <stop offset="38%" stop-color="var(--text-accent)" stop-opacity="0.22" />
-                <stop offset="72%" stop-color="var(--text-accent)" stop-opacity="0.06" />
+              <!-- Soft Ambient Backlight Halo -->
+              <radialGradient id="duo-aura-halo" cx="50%" cy="50%" r="44%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.26" />
+                <stop offset="45%" stop-color="var(--text-accent)" stop-opacity="0.16" />
                 <stop offset="100%" stop-color="#000000" stop-opacity="0" />
               </radialGradient>
 
-              <!-- Vertical Fade So Figures Blend Naturally Into Mist -->
+              <!-- Smooth Top-to-Bottom Body Fade -->
               <linearGradient id="duo-body-fade" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="var(--text-primary)" stop-opacity="0.30" />
-                <stop offset="55%" stop-color="var(--text-primary)" stop-opacity="0.22" />
-                <stop offset="82%" stop-color="var(--text-accent)" stop-opacity="0.10" />
+                <stop offset="0%" stop-color="var(--text-primary)" stop-opacity="0.32" />
+                <stop offset="60%" stop-color="var(--text-primary)" stop-opacity="0.22" />
+                <stop offset="86%" stop-color="var(--text-accent)" stop-opacity="0.08" />
                 <stop offset="100%" stop-color="#000000" stop-opacity="0" />
               </linearGradient>
 
-              <!-- Soft Rim Glow Gradient -->
-              <linearGradient id="duo-rim-light" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.70" />
-                <stop offset="50%" stop-color="var(--text-accent)" stop-opacity="0.50" />
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08" />
-              </linearGradient>
-
-              <!-- Wide Aura Diffusion -->
-              <filter id="duo-wide-aura" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="16" />
+              <!-- Uniform Soft Outer Aura Filter (follows exact figure contours) -->
+              <filter id="duo-exact-aura" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="9" />
               </filter>
 
-              <!-- Soft Inner Halo -->
-              <filter id="duo-inner-aura" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="5.5" />
-              </filter>
+              <!-- Master Proportional Silhouettes (Shared by Aura & Figure Layers) -->
+              <g id="duo-master-figures">
+                <!-- LEFT: Well-Dressed Male Sponsor (360px tall, 1:8 natural proportions, tailored blazer & stride) -->
+                <!-- Head & Neat Hair -->
+                <path d="M391 100 C401 100 409 108 408 121 C408 131 403 141 395 144 L394 156 L378 156 L378 142 C373 135 372 125 373 116 C374 105 381 100 391 100 Z" />
+                <!-- Tailored Suit Torso + Gesturing Inner Arm + Relaxed Outer Arm with Slim Folio -->
+                <path d="M376 155 L396 155 C414 156 426 163 431 176 L437 215 L458 205 C462 203 466 206 465 210 C464 214 459 217 454 219 L434 230 C430 232 426 230 424 225 L419 205 L418 276 L359 276 L357 205 L351 258 L351 286 C351 292 341 292 340 286 L341 258 L347 177 C351 163 362 156 376 155 Z" />
+                <!-- Sponsor Tailored Trousers Walking Stride -->
+                <path d="M359 275 L418 275 L425 446 C425 453 414 454 412 447 L389 322 L363 447 C361 454 350 453 351 446 Z" />
 
-              <!-- Natural Feathered Edge for Real-Person Silhouette -->
-              <filter id="duo-soft-edge" x="-10%" y="-10%" width="120%" height="120%">
-                <feGaussianBlur stdDeviation="1.4" />
-              </filter>
+                <!-- RIGHT: 20-Year-Old Student (344px tall, slimmer youthful build, smart-casual jacket & slim stride) -->
+                <!-- Head & Youthful Hair -->
+                <path d="M518 114 C528 114 535 122 534 134 C533 144 529 152 522 156 L522 167 L506 167 L506 155 C500 148 499 138 500 129 C502 119 509 114 518 114 Z" />
+                <!-- Smart-Casual Jacket + Subtle Slim Backpack + Discussing Inner Arm -->
+                <path d="M504 166 L524 166 C539 167 550 174 555 186 C562 190 565 202 563 226 C562 238 559 246 555 248 L560 278 C561 284 551 286 549 279 L544 252 L542 282 L491 282 L491 215 L483 228 C480 233 474 233 470 229 L463 219 C460 215 464 210 468 212 L476 218 L484 186 C488 174 494 167 504 166 Z" />
+                <!-- Student Slim Trousers Walking Stride -->
+                <path d="M491 281 L542 281 L549 446 C550 453 539 454 537 447 L516 326 L491 447 C489 454 479 453 480 446 Z" />
+              </g>
             </defs>
 
-            <!-- Soft Backlight Field -->
-            <ellipse cx="450" cy="275" rx="310" ry="225" fill="url(#duo-aura-halo)" />
+            <!-- Soft Backlight Glow -->
+            <ellipse cx="452" cy="268" rx="260" ry="200" fill="url(#duo-aura-halo)" />
 
-            <!-- Layer 1: Wide Radiant Aura Surrounding Both People -->
-            <g filter="url(#duo-wide-aura)" opacity="0.45" fill="var(--text-accent)">
-              <path d="M385 88 C406 88 416 106 410 128 C432 138 446 164 452 198 L475 212 C486 218 478 236 462 232 L438 220 L432 308 L442 478 L412 478 L392 344 L366 478 L336 478 L350 302 L338 225 C338 175 352 138 370 128 C366 104 372 88 385 88 Z" />
-              <path d="M518 102 C536 102 544 120 538 140 C556 150 568 176 572 216 L562 298 L576 478 L548 478 L518 352 L494 478 L468 478 L486 300 L472 236 C462 230 456 214 468 206 L484 198 C488 166 496 148 506 140 C502 118 506 102 518 102 Z" />
-            </g>
+            <!-- Exact Contoured Luminous Aura -->
+            <use href="#duo-master-figures" filter="url(#duo-exact-aura)" fill="var(--text-accent)" opacity="0.52" />
 
-            <!-- Layer 2: Soft Tight Aura Halo -->
-            <g filter="url(#duo-inner-aura)" opacity="0.52" fill="#fef08a">
-              <!-- Sponsor Tight Aura -->
-              <path d="M385 86 C400 84 411 94 412 108 C413 116 409 124 404 129 C405 135 408 139 418 144 C434 152 441 168 444 192 C450 205 462 211 474 205 C479 203 483 207 480 212 C474 221 459 228 444 224 C436 222 432 216 429 211 C431 245 432 276 429 306 C426 355 433 416 440 478 L414 478 C406 422 398 372 392 332 C382 376 372 426 362 478 L337 478 C345 415 352 355 354 302 C351 286 346 272 344 252 C340 272 336 290 331 304 C324 306 318 298 320 286 C324 255 330 212 337 180 C342 158 353 145 370 139 C373 135 374 130 374 126 C367 119 366 106 371 95 C374 89 379 87 385 86 Z" />
-              <!-- Student Tight Aura -->
-              <path d="M518 102 C532 100 542 109 544 122 C545 131 541 139 535 144 C537 150 544 154 555 160 C568 168 574 184 574 212 C574 236 570 258 564 272 C561 286 558 298 556 312 C558 364 567 420 574 478 L549 478 C540 424 530 374 521 336 C512 376 502 426 492 478 L468 478 C477 416 485 356 489 306 C488 282 486 258 486 234 C474 236 462 231 456 220 C453 214 457 207 463 207 C471 207 478 209 485 206 C488 184 493 166 502 155 C506 150 508 145 508 140 C501 134 499 121 503 111 C506 105 511 103 518 102 Z" />
-            </g>
-
-            <!-- Layer 3: Organic Feathered Real-Person Silhouettes (No Harsh Outlines) -->
-            <g filter="url(#duo-soft-edge)" fill="url(#duo-body-fade)">
-              <!-- Well-Dressed Older Sponsor (3/4 profile turning right toward student, tailored jacket & stride) -->
-              <path d="M385 86 C398 84 409 92 411 104 C412 109 415 113 414 117 C413 121 409 124 406 128 C404 134 405 139 414 143 C431 151 440 166 444 191 C447 204 456 210 468 206 C474 203 482 197 486 199 C489 201 486 208 479 214 C470 222 456 227 443 223 C436 221 432 216 429 211 C431 244 432 275 429 304 C427 355 434 416 440 478 L415 478 C406 422 398 372 392 332 C382 376 372 426 362 478 L338 478 C346 415 352 355 354 302 C351 286 347 272 344 254 C341 274 338 295 334 312 C328 316 320 315 316 307 C313 298 317 284 323 278 C327 250 332 212 338 181 C343 158 354 146 370 140 C374 136 375 131 374 126 C367 119 366 106 371 95 C374 89 379 87 385 86 Z" />
-
-              <!-- 20-Year-Old Student (3/4 profile turning left toward sponsor, youthful jacket/backpack & walking stride) -->
-              <path d="M518 102 C531 100 541 108 543 120 C544 128 541 137 535 143 C537 149 544 153 555 159 C569 167 577 183 578 210 C579 230 576 248 568 258 C563 274 559 292 557 310 C559 363 567 420 574 478 L549 478 C540 424 530 374 521 336 C512 376 502 426 492 478 L468 478 C477 416 485 356 489 306 C488 282 486 258 486 234 C474 236 462 231 456 220 C452 213 456 206 463 206 C471 206 478 208 485 205 C488 183 493 166 502 155 C506 150 508 145 508 140 C504 136 501 131 500 125 C497 122 497 118 500 115 C503 107 509 103 518 102 Z" />
-            </g>
-
-            <!-- Layer 4: Delicate Backlit Rim Highlights Only on Facing Edges -->
-            <g fill="none" stroke="url(#duo-rim-light)" stroke-width="1.4" stroke-linecap="round" filter="url(#duo-soft-edge)" opacity="0.72">
-              <!-- Sponsor facing brow, shoulder & gesturing hand rim -->
-              <path d="M398 87 C408 91 414 103 413 115 C411 124 405 130 404 136 C410 144 429 149 439 170 C444 185 446 202 461 207 C470 209 479 201 484 200" />
-              <!-- Student facing brow, shoulder & discussing hand rim -->
-              <path d="M515 103 C504 106 499 116 499 124 C501 133 508 139 508 145 C504 154 492 166 487 188 C484 202 475 208 463 207" />
-            </g>
+            <!-- Crisp, Neat Silhouette Core -->
+            <use href="#duo-master-figures" fill="url(#duo-body-fade)" />
           </svg>
         </div>
 

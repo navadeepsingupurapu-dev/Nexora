@@ -1051,7 +1051,7 @@ html {
   z-index: 0;
   pointer-events: none;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   opacity: 0;
   animation: duoAuraFadeIn 1.4s ease-out 0.25s forwards;
