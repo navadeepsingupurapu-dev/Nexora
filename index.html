@@ -31,26 +31,38 @@
     <span>Back</span>
   </button>
 
-  <!-- Floating Aesthetic Ambiance Picker -->
-  <aside class="aesthetic-theme-picker" id="aesthetic-theme-picker" aria-label="Color Palette Switcher">
-    <span class="picker-label">🎨 Ambiance:</span>
-    <button type="button" class="theme-chip active" data-pick-theme="forest" title="Dark Green & Slate Grey (Mixed Gradient)">
-      <span class="chip-color forest-dot"></span>
-      <span class="chip-text">Forest</span>
+  <!-- Floating Collapsible Ambiance Selector -->
+  <div class="ambiance-dropdown-wrap" id="aesthetic-theme-picker" aria-label="Color Palette Switcher">
+    <button type="button" class="ambiance-trigger" id="btn-ambiance-toggle" aria-haspopup="true" aria-expanded="false" title="Select Ambiance">
+      <span class="chip-color forest-dot" id="active-ambiance-dot"></span>
+      <span class="ambiance-trigger-text">🎨 Ambiance: <strong id="active-ambiance-name">Forest</strong></span>
+      <svg class="ambiance-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
     </button>
-    <button type="button" class="theme-chip" data-pick-theme="crimson" title="Dark Red & Slate Grey (Mixed Gradient)">
-      <span class="chip-color crimson-dot"></span>
-      <span class="chip-text">Crimson</span>
-    </button>
-    <button type="button" class="theme-chip" data-pick-theme="midnight" title="Dark Blue & Slate Grey (Mixed Gradient)">
-      <span class="chip-color midnight-dot"></span>
-      <span class="chip-text">Midnight</span>
-    </button>
-    <button type="button" class="theme-chip" data-pick-theme="amber" title="Fresh Light Yellow & Black">
-      <span class="chip-color amber-dot"></span>
-      <span class="chip-text">Solar</span>
-    </button>
-  </aside>
+    <div class="ambiance-menu hidden" id="ambiance-menu" role="menu">
+      <button type="button" class="theme-chip active" data-pick-theme="forest" role="menuitem" title="Dark Green & Slate Grey (Mixed Gradient)">
+        <span class="chip-color forest-dot"></span>
+        <span class="chip-text">Forest</span>
+        <span class="chip-sub">Green &amp; Grey</span>
+      </button>
+      <button type="button" class="theme-chip" data-pick-theme="crimson" role="menuitem" title="Dark Red & Slate Grey (Mixed Gradient)">
+        <span class="chip-color crimson-dot"></span>
+        <span class="chip-text">Crimson</span>
+        <span class="chip-sub">Red &amp; Grey</span>
+      </button>
+      <button type="button" class="theme-chip" data-pick-theme="midnight" role="menuitem" title="Dark Blue & Slate Grey (Mixed Gradient)">
+        <span class="chip-color midnight-dot"></span>
+        <span class="chip-text">Midnight</span>
+        <span class="chip-sub">Blue &amp; Grey</span>
+      </button>
+      <button type="button" class="theme-chip" data-pick-theme="amber" role="menuitem" title="Yellow & Black Mixed">
+        <span class="chip-color amber-dot"></span>
+        <span class="chip-text">Solar</span>
+        <span class="chip-sub">Yellow &amp; Black</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Notification Toast Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>

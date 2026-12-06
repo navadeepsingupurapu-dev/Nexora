@@ -68,18 +68,45 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalCelebration = document.getElementById('modal-submission-celebration');
 
   // --------------------------------------------------------------------------
-  // 2.5 AESTHETIC THEME CONTROLLER & SWITCHER
+  // 2.5 AESTHETIC THEME CONTROLLER & DROPDOWN SWITCHER
   // --------------------------------------------------------------------------
   const THEME_STORAGE_KEY = 'NEXORA_AESTHETIC_THEME_V3';
+  const THEME_LABELS = {
+    forest: 'Forest',
+    crimson: 'Crimson',
+    midnight: 'Midnight',
+    amber: 'Solar'
+  };
   let currentTheme = 'forest';
   let particleColorA = 'rgba(52, 211, 153, ';
   let particleColorB = 'rgba(156, 163, 175, ';
+
+  const ambianceWrap = document.getElementById('aesthetic-theme-picker');
+  const btnAmbianceToggle = document.getElementById('btn-ambiance-toggle');
+  const ambianceMenu = document.getElementById('ambiance-menu');
+  const activeAmbianceName = document.getElementById('active-ambiance-name');
+  const activeAmbianceDot = document.getElementById('active-ambiance-dot');
+
+  function setAmbianceMenuOpen(isOpen) {
+    if (!ambianceMenu || !ambianceWrap || !btnAmbianceToggle) return;
+    ambianceMenu.classList.toggle('hidden', !isOpen);
+    ambianceWrap.classList.toggle('open', isOpen);
+    btnAmbianceToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
 
   function applyTheme(themeName, persist = true) {
     const validThemes = ['forest', 'crimson', 'midnight', 'amber'];
     if (!validThemes.includes(themeName)) themeName = 'forest';
     currentTheme = themeName;
     document.documentElement.setAttribute('data-theme', themeName);
+
+    // Update trigger label & dot
+    if (activeAmbianceName) {
+      activeAmbianceName.textContent = THEME_LABELS[themeName] || 'Forest';
+    }
+    if (activeAmbianceDot) {
+      activeAmbianceDot.className = `chip-color ${themeName}-dot`;
+    }
 
     // Update palette picker button states
     const pickerBtns = document.querySelectorAll('[data-pick-theme]');
@@ -105,8 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
       particleColorA = 'rgba(96, 165, 250, ';
       particleColorB = 'rgba(156, 163, 175, ';
     } else if (themeName === 'amber') {
-      particleColorA = 'rgba(24, 24, 27, ';
-      particleColorB = 'rgba(161, 98, 7, ';
+      particleColorA = 'rgba(250, 204, 21, ';
+      particleColorB = 'rgba(161, 161, 170, ';
     } else {
       // forest: dark green & grey
       particleColorA = 'rgba(52, 211, 153, ';
@@ -122,12 +149,31 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTheme('forest', false);
   }
 
-  // Bind palette clicks
+  if (btnAmbianceToggle) {
+    btnAmbianceToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const currentlyOpen = ambianceMenu && !ambianceMenu.classList.contains('hidden');
+      setAmbianceMenuOpen(!currentlyOpen);
+    });
+  }
+
+  // Bind palette clicks & outside close
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-pick-theme]');
     if (btn) {
       const theme = btn.getAttribute('data-pick-theme');
       applyTheme(theme, true);
+      setAmbianceMenuOpen(false);
+      return;
+    }
+    if (ambianceWrap && !ambianceWrap.contains(e.target)) {
+      setAmbianceMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setAmbianceMenuOpen(false);
     }
   });
 
