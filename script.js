@@ -70,13 +70,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   // 2.5 AESTHETIC THEME CONTROLLER & SWITCHER
   // --------------------------------------------------------------------------
-  const THEME_STORAGE_KEY = 'NEXORA_AESTHETIC_THEME_V2';
+  const THEME_STORAGE_KEY = 'NEXORA_AESTHETIC_THEME_V3';
   let currentTheme = 'forest';
   let particleColorA = 'rgba(52, 211, 153, ';
   let particleColorB = 'rgba(156, 163, 175, ';
 
   function applyTheme(themeName, persist = true) {
-    const validThemes = ['forest', 'iris', 'sage', 'aurora'];
+    const validThemes = ['forest', 'crimson', 'midnight', 'amber'];
     if (!validThemes.includes(themeName)) themeName = 'forest';
     currentTheme = themeName;
     document.documentElement.setAttribute('data-theme', themeName);
@@ -98,19 +98,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Set particle color palette
-    if (themeName === 'forest') {
+    if (themeName === 'crimson') {
+      particleColorA = 'rgba(248, 113, 113, ';
+      particleColorB = 'rgba(156, 163, 175, ';
+    } else if (themeName === 'midnight') {
+      particleColorA = 'rgba(96, 165, 250, ';
+      particleColorB = 'rgba(156, 163, 175, ';
+    } else if (themeName === 'amber') {
+      particleColorA = 'rgba(24, 24, 27, ';
+      particleColorB = 'rgba(161, 98, 7, ';
+    } else {
+      // forest: dark green & grey
       particleColorA = 'rgba(52, 211, 153, ';
       particleColorB = 'rgba(156, 163, 175, ';
-    } else if (themeName === 'sage') {
-      particleColorA = 'rgba(13, 148, 136, ';
-      particleColorB = 'rgba(5, 150, 105, ';
-    } else if (themeName === 'aurora') {
-      particleColorA = 'rgba(225, 29, 72, ';
-      particleColorB = 'rgba(168, 85, 247, ';
-    } else {
-      // celestial iris
-      particleColorA = 'rgba(99, 102, 241, ';
-      particleColorB = 'rgba(14, 165, 233, ';
     }
   }
 
@@ -899,7 +899,108 @@ document.addEventListener('DOMContentLoaded', () => {
       greeting.textContent = `Welcome, ${user.name || 'Investor'}`;
     }
     updateSavedIdeasCounter();
+    updateMessageNotificationBadges();
     renderVenturesFeed();
+  }
+
+  // --------------------------------------------------------------------------
+  // 9.5 MESSAGE NOTIFICATIONS (FOR BOTH ENTREPRENEUR & INVESTOR)
+  // --------------------------------------------------------------------------
+  const MSG_READ_STORAGE_KEY = 'NEXORA_MSG_READ_IDS_V1';
+
+  function normalizeSide(role) {
+    return (role === 'sponsor' || role === 'investor') ? 'investor' : 'entrepreneur';
+  }
+
+  function isSameSide(msgRole, viewerRole) {
+    return normalizeSide(msgRole) === normalizeSide(viewerRole);
+  }
+
+  function getMsgReadMap() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(MSG_READ_STORAGE_KEY) || '{}');
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function getViewerKey(viewerRole) {
+    const user = window.NexoraDB.getCurrentUser();
+    const uid = user ? user.id : 'guest';
+    return `${uid}_${normalizeSide(viewerRole)}`;
+  }
+
+  function getReadMessageIdSet(viewerRole) {
+    const map = getMsgReadMap();
+    const key = getViewerKey(viewerRole);
+    const list = Array.isArray(map[key]) ? map[key] : [];
+    return new Set(list);
+  }
+
+  function markVentureMessagesRead(ventureId, viewerRole) {
+    if (!ventureId) return;
+    const msgs = window.NexoraDB.getMessages(ventureId);
+    const map = getMsgReadMap();
+    const key = getViewerKey(viewerRole);
+    const existing = new Set(Array.isArray(map[key]) ? map[key] : []);
+    let changed = false;
+
+    msgs.forEach(m => {
+      if (!isSameSide(m.senderRole, viewerRole) && !existing.has(m.id)) {
+        existing.add(m.id);
+        changed = true;
+      }
+    });
+
+    if (changed) {
+      map[key] = Array.from(existing);
+      try {
+        localStorage.setItem(MSG_READ_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+    updateMessageNotificationBadges();
+  }
+
+  function getUnreadCountForVenture(ventureId, viewerRole) {
+    const msgs = window.NexoraDB.getMessages(ventureId);
+    const readSet = getReadMessageIdSet(viewerRole);
+    return msgs.filter(m => !isSameSide(m.senderRole, viewerRole) && !readSet.has(m.id)).length;
+  }
+
+  function getEntrepreneurChatVentures() {
+    const user = window.NexoraDB.getCurrentUser();
+    const myVentures = window.NexoraDB.getMyVentures(user ? user.id : '');
+    if (myVentures.length > 0) return myVentures;
+    const allVentures = window.NexoraDB.data.ventures || [];
+    return allVentures.length > 0 ? [allVentures[0]] : [];
+  }
+
+  function updateMessageNotificationBadges() {
+    const sponsorBadge = document.getElementById('sponsor-messages-badge');
+    const entBadge = document.getElementById('ent-messages-badge');
+
+    // Investor unread total across ventures
+    if (sponsorBadge) {
+      const allVentures = window.NexoraDB.data.ventures || [];
+      let spUnread = 0;
+      allVentures.forEach(v => {
+        spUnread += getUnreadCountForVenture(v.id, 'investor');
+      });
+      sponsorBadge.textContent = spUnread > 99 ? '99+' : String(spUnread);
+      sponsorBadge.classList.toggle('hidden', spUnread === 0);
+    }
+
+    // Entrepreneur unread total across their ventures
+    if (entBadge) {
+      const entVentures = getEntrepreneurChatVentures();
+      let entUnread = 0;
+      entVentures.forEach(v => {
+        entUnread += getUnreadCountForVenture(v.id, 'entrepreneur');
+      });
+      entBadge.textContent = entUnread > 99 ? '99+' : String(entUnread);
+      entBadge.classList.toggle('hidden', entUnread === 0);
+    }
   }
 
   function updateSavedIdeasCounter() {
@@ -1133,9 +1234,14 @@ document.addEventListener('DOMContentLoaded', () => {
     threadList.innerHTML = allVentures.map(v => {
       const msgs = window.NexoraDB.getMessages(v.id);
       const lastMsg = msgs.length > 0 ? msgs[msgs.length - 1].text : 'No messages yet';
+      const unreadCount = getUnreadCountForVenture(v.id, 'investor');
+      const unreadPill = unreadCount > 0 ? `<span class="thread-unread-badge">${unreadCount}</span>` : '';
       return `
         <div class="thread-item ${state.selectedChatVentureId === v.id ? 'active' : ''}" data-chat-vid="${v.id}">
-          <div class="thread-title">${escapeHTML(v.title)}</div>
+          <div class="thread-title-row">
+            <div class="thread-title">${escapeHTML(v.title)}</div>
+            ${unreadPill}
+          </div>
           <div class="thread-preview">${escapeHTML(lastMsg)}</div>
         </div>
       `;
@@ -1145,6 +1251,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.addEventListener('click', () => {
         const vid = item.dataset.chatVid;
         state.selectedChatVentureId = vid;
+        markVentureMessagesRead(vid, 'investor');
         renderSponsorChatPortal();
         loadConversationIntoArea(vid, activeChat, 'sponsor');
       });
@@ -1158,6 +1265,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function loadConversationIntoArea(ventureId, container, currentUserRole) {
     const venture = window.NexoraDB.getVentureById(ventureId);
     if (!venture) return;
+    markVentureMessagesRead(ventureId, currentUserRole);
     const msgs = window.NexoraDB.getMessages(ventureId);
 
     container.innerHTML = `
@@ -1170,7 +1278,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="chat-messages-container" id="chat-msgs-flow">
         ${msgs.map(m => `
-          <div class="msg-bubble ${m.senderRole === currentUserRole ? 'sent' : 'received'}">
+          <div class="msg-bubble ${isSameSide(m.senderRole, currentUserRole) ? 'sent' : 'received'}">
             <div class="msg-sender">${escapeHTML(m.senderName)}</div>
             <div>${escapeHTML(m.text)}</div>
           </div>
@@ -1194,9 +1302,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!text) return;
 
         const user = window.NexoraDB.getCurrentUser();
-        const senderName = user ? user.name : (currentUserRole === 'sponsor' ? 'Investor' : 'Founder');
-        window.NexoraDB.sendMessage(ventureId, currentUserRole, senderName, text);
+        const normalizedSender = normalizeSide(currentUserRole);
+        const senderName = user ? user.name : (normalizedSender === 'investor' ? 'Investor' : 'Founder');
+        window.NexoraDB.sendMessage(ventureId, normalizedSender, senderName, text);
         input.value = '';
+        updateMessageNotificationBadges();
         loadConversationIntoArea(ventureId, container, currentUserRole);
       });
     }
@@ -1639,6 +1749,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderLiveVentureView();
     updateEntMetrics();
+    updateMessageNotificationBadges();
   }
 
   function updateEntMetrics() {
@@ -1819,23 +1930,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const activeChat = document.getElementById('ent-active-chat');
     if (!threadList || !activeChat) return;
 
-    const user = window.NexoraDB.getCurrentUser();
-    const myVentures = window.NexoraDB.getMyVentures(user ? user.id : '');
-    const ventures = myVentures.length > 0 ? myVentures : [window.NexoraDB.data.ventures[0]];
+    const ventures = getEntrepreneurChatVentures();
+    if (ventures.length === 0) {
+      threadList.innerHTML = `<div style="padding:16px; font-size:0.85rem; color:var(--text-muted);">No venture threads yet.</div>`;
+      activeChat.innerHTML = `
+        <div class="chat-placeholder">
+          <p>Register your venture first to start receiving investor messages here.</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (!state.selectedChatVentureId || !ventures.some(v => v.id === state.selectedChatVentureId)) {
+      state.selectedChatVentureId = ventures[0].id;
+    }
 
     threadList.innerHTML = ventures.map(v => {
       const msgs = window.NexoraDB.getMessages(v.id);
       const lastMsg = msgs.length > 0 ? msgs[msgs.length - 1].text : 'No messages yet';
+      const unreadCount = getUnreadCountForVenture(v.id, 'entrepreneur');
+      const unreadPill = unreadCount > 0 ? `<span class="thread-unread-badge">${unreadCount}</span>` : '';
       return `
-        <div class="thread-item active" data-chat-vid="${v.id}">
-          <div class="thread-title">${escapeHTML(v.title)}</div>
+        <div class="thread-item ${state.selectedChatVentureId === v.id ? 'active' : ''}" data-chat-vid="${v.id}">
+          <div class="thread-title-row">
+            <div class="thread-title">${escapeHTML(v.title)}</div>
+            ${unreadPill}
+          </div>
           <div class="thread-preview">${escapeHTML(lastMsg)}</div>
         </div>
       `;
     }).join('');
 
-    if (ventures.length > 0) {
-      loadConversationIntoArea(ventures[0].id, activeChat, 'entrepreneur');
+    threadList.querySelectorAll('.thread-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const vid = item.dataset.chatVid;
+        state.selectedChatVentureId = vid;
+        markVentureMessagesRead(vid, 'entrepreneur');
+        renderEntChatPortal();
+        loadConversationIntoArea(vid, activeChat, 'entrepreneur');
+      });
+    });
+
+    if (state.selectedChatVentureId) {
+      loadConversationIntoArea(state.selectedChatVentureId, activeChat, 'entrepreneur');
     }
   }
 
@@ -1996,9 +2133,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
       modalExpressInterest.classList.add('hidden');
       showToast('Investment proposal sent successfully to the founder!', 'success');
+      updateMessageNotificationBadges();
       renderVenturesFeed();
     });
   }
+
+  // Real-time cross-tab synchronization for messages & notifications
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'NEXORA_CLEAN_DATABASE_V1' || e.key === MSG_READ_STORAGE_KEY) {
+      if (window.NexoraDB && typeof window.NexoraDB.init === 'function') {
+        window.NexoraDB.data = window.NexoraDB.init();
+      }
+      updateMessageNotificationBadges();
+      updateEntMetrics();
+      if (state.currentView === 'view-sponsor-dashboard' && state.activeSponsorTab === 'messages') {
+        renderSponsorChatPortal();
+      } else if (state.currentView === 'view-entrepreneur-dashboard' && state.activeEntTab === 'messages') {
+        renderEntChatPortal();
+      }
+    }
+  });
 
   // --------------------------------------------------------------------------
   // 13. UTILITIES
