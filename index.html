@@ -73,49 +73,273 @@
   <div id="app" class="app-root">
 
     <!-- =================================================================== -->
-    <!-- VIEW 0: ENTRANCE HERO & LANDING INTRO -->
+    <!-- VIEW 0: ENTRANCE SHOWCASE + SCROLL-TO-AUTH LANDING                  -->
     <!-- =================================================================== -->
-    <section id="view-entrance" class="view-section active">
-      <div class="entrance-content glass-card-epic">
-        <div class="brand-badge">
-          <span class="pulse-dot"></span>
-          <span>Next-Gen Innovation Ecosystem</span>
-        </div>
+    <section id="view-entrance" class="view-section active entrance-two-stage">
 
-        <div class="brand-hero">
-          <div class="logo-emblem">
-            <svg viewBox="0 0 60 60" class="brand-svg">
-              <polygon points="30,5 55,50 30,38 5,50" fill="url(#hero-logo-grad)" stroke="#2563eb" stroke-width="2" />
-              <circle cx="30" cy="30" r="4" fill="#ffffff" />
-              <defs>
-                <linearGradient id="hero-logo-grad" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#2563eb" />
-                  <stop offset="0.5" stop-color="#0284c7" />
-                  <stop offset="1" stop-color="#0d9488" />
-                </linearGradient>
-              </defs>
-            </svg>
+      <!-- STAGE 1: ANIMATED OPENING LOGO & LIGHTBULB ECOSYSTEM SHOWCASE -->
+      <div id="entrance-showcase" class="entrance-showcase">
+        <div class="showcase-grid">
+
+          <!-- Left: Nexora Folded-N Logo, Tagline & Innovate | Connect | Grow -->
+          <div class="showcase-brand-col">
+            <div class="showcase-logo-lockup slide-in-left">
+              <div class="nexora-n-emblem" aria-hidden="true">
+                <svg viewBox="0 0 110 100" class="nexora-n-svg">
+                  <defs>
+                    <linearGradient id="n-left-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#8b5cf6" />
+                      <stop offset="100%" stop-color="#6366f1" />
+                    </linearGradient>
+                    <linearGradient id="n-diag-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#6366f1" />
+                      <stop offset="55%" stop-color="#3b82f6" />
+                      <stop offset="100%" stop-color="#0ea5e9" />
+                    </linearGradient>
+                    <linearGradient id="n-right-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="100%" stop-color="#2563eb" />
+                    </linearGradient>
+                    <filter id="n-soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+                      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.45" />
+                    </filter>
+                  </defs>
+                  <!-- Left pillar -->
+                  <path d="M16 88 C10 88 8 83 8 76 L8 24 C8 14 15 10 23 10 C28 10 32 13 32 22 L32 78 C32 84 26 88 16 88 Z" fill="url(#n-left-grad)" filter="url(#n-soft-shadow)" />
+                  <!-- Right pillar -->
+                  <path d="M94 12 C100 12 102 17 102 24 L102 76 C102 86 95 90 87 90 C82 90 78 87 78 78 L78 22 C78 16 84 12 94 12 Z" fill="url(#n-right-grad)" filter="url(#n-soft-shadow)" />
+                  <!-- Diagonal folded ribbon -->
+                  <path d="M14 18 C17 11 26 10 34 19 L94 79 C99 84 96 90 87 90 C81 90 76 87 70 80 L14 26 C11 23 12 20 14 18 Z" fill="url(#n-diag-grad)" filter="url(#n-soft-shadow)" />
+                </svg>
+              </div>
+              <div class="showcase-title-stack">
+                <h1 class="showcase-brand-word">Nexora</h1>
+                <p class="showcase-tagline">Ideas Meet Opportunity</p>
+              </div>
+            </div>
+
+            <div class="showcase-gradient-rule slide-in-left delay-1"></div>
+
+            <div class="showcase-pillars slide-in-up delay-2">
+              <div class="pillar-item">
+                <div class="pillar-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18h6"/><path d="M10 22h4"/>
+                    <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/>
+                    <line x1="12" y1="0.5" x2="12" y2="1"/><line x1="4.2" y1="4.2" x2="5.4" y2="5.4"/><line x1="19.8" y1="4.2" x2="18.6" y2="5.4"/>
+                  </svg>
+                </div>
+                <span class="pillar-label">Innovate</span>
+              </div>
+
+              <div class="pillar-divider"></div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="3"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a3 3 0 0 1 0 5.74"/>
+                    <circle cx="15" cy="11" r="2"/>
+                  </svg>
+                </div>
+                <span class="pillar-label">Connect</span>
+              </div>
+
+              <div class="pillar-divider"></div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                    <polyline points="16 7 22 7 22 13"/>
+                    <line x1="4" y1="21" x2="4" y2="19"/><line x1="9" y1="21" x2="9" y2="15"/><line x1="14" y1="21" x2="14" y2="17"/><line x1="19" y1="21" x2="19" y2="12"/>
+                  </svg>
+                </div>
+                <span class="pillar-label">Grow</span>
+              </div>
+            </div>
+
+            <div class="showcase-motto slide-in-up delay-3">
+              <span>Build • Create • Transform</span>
+              <span class="motto-sep">|</span>
+              <span>Better Ideas, Bigger Futures</span>
+            </div>
           </div>
-          <h1 class="brand-title">NEXORA</h1>
-          <p class="brand-tagline">Ideas Meet Opportunity</p>
+
+          <!-- Right: Glowing Lightbulb + Connected Ecosystem Nodes -->
+          <div class="showcase-bulb-col">
+            <div class="ecosystem-stage">
+              <!-- Ambient Light Glow Waves -->
+              <div class="bulb-aura-outer"></div>
+              <div class="bulb-aura-inner"></div>
+
+              <!-- Animated Curved Connector Paths -->
+              <svg class="bulb-connectors-svg" viewBox="0 0 460 380" aria-hidden="true">
+                <!-- Center of bulb ~ (230, 215) -->
+                <!-- To Entrepreneurs (230, 56) -->
+                <path class="connector-arc arc-1" d="M230 175 L230 82" />
+                <!-- To Innovators (82, 130) -->
+                <path class="connector-arc arc-2" d="M188 188 Q135 148 104 138" />
+                <!-- To Sponsors (378, 130) -->
+                <path class="connector-arc arc-3" d="M272 188 Q325 148 356 138" />
+                <!-- To Students (68, 265) -->
+                <path class="connector-arc arc-4" d="M182 225 Q128 242 94 260" />
+                <!-- To Investors (392, 265) -->
+                <path class="connector-arc arc-5" d="M278 225 Q332 242 366 260" />
+              </svg>
+
+              <!-- Central Glowing Lightbulb with Sprouting Plant Filament -->
+              <div class="showcase-lightbulb">
+                <svg viewBox="0 0 180 230" class="lightbulb-svg" aria-label="Glowing Idea Lightbulb">
+                  <defs>
+                    <radialGradient id="bulb-core-glow" cx="50%" cy="42%" r="50%">
+                      <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+                      <stop offset="35%" stop-color="#fde047" stop-opacity="0.88" />
+                      <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="glass-dome-grad" x1="20%" y1="10%" x2="80%" y2="90%">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0.68)" />
+                      <stop offset="50%" stop-color="rgba(254,249,195,0.24)" />
+                      <stop offset="100%" stop-color="rgba(251,191,36,0.18)" />
+                    </linearGradient>
+                    <linearGradient id="bulb-base-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#3f3f46" />
+                      <stop offset="35%" stop-color="#a1a1aa" />
+                      <stop offset="65%" stop-color="#71717a" />
+                      <stop offset="100%" stop-color="#27272a" />
+                    </linearGradient>
+                    <linearGradient id="sprout-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#ca8a04" />
+                      <stop offset="50%" stop-color="#fef08a" />
+                      <stop offset="100%" stop-color="#4ade80" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Inner warm light bloom -->
+                  <circle cx="90" cy="86" r="76" fill="url(#bulb-core-glow)" class="bulb-light-bloom" />
+
+                  <!-- Outer Glass Bulb -->
+                  <path d="M90 18 C48 18 22 48 22 86 C22 114 38 130 52 148 C58 156 61 164 62 172 L118 172 C119 164 122 156 128 148 C142 130 158 114 158 86 C158 48 132 18 90 18 Z"
+                        fill="url(#glass-dome-grad)" stroke="rgba(254, 240, 138, 0.72)" stroke-width="2.2" />
+
+                  <!-- Specular Glass Highlight -->
+                  <path d="M44 68 C46 46 62 32 82 29" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="3.5" stroke-linecap="round" />
+
+                  <!-- Filament Support Wires -->
+                  <path d="M77 170 L82 126 M103 170 L98 126" stroke="#fde68a" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+
+                  <!-- Sprouting Glowing Plant Filament -->
+                  <g class="bulb-sprout-filament">
+                    <path d="M90 132 L90 72" stroke="url(#sprout-grad)" stroke-width="3.5" stroke-linecap="round" />
+                    <path d="M90 100 C74 96 63 82 65 68 C79 68 89 80 90 100 Z" fill="url(#sprout-grad)" stroke="#fef9c3" stroke-width="1.4" />
+                    <path d="M90 96 C106 92 117 78 115 64 C101 64 91 76 90 96 Z" fill="url(#sprout-grad)" stroke="#fef9c3" stroke-width="1.4" />
+                    <!-- Glowing core spark -->
+                    <circle cx="90" cy="70" r="6" fill="#ffffff" class="bulb-spark-core" />
+                  </g>
+
+                  <!-- Metallic Screw Base -->
+                  <rect x="61" y="172" width="58" height="10" rx="4" fill="url(#bulb-base-grad)" />
+                  <rect x="64" y="183" width="52" height="9" rx="4" fill="url(#bulb-base-grad)" />
+                  <rect x="67" y="193" width="46" height="9" rx="4" fill="url(#bulb-base-grad)" />
+                  <path d="M74 203 L106 203 L98 214 C95 218 85 218 82 214 Z" fill="#18181b" />
+                </svg>
+              </div>
+
+              <!-- 5 Ecosystem Nodes -->
+              <div class="eco-node node-entrepreneurs">
+                <div class="eco-node-circle eco-indigo">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                </div>
+                <span class="eco-node-label">Entrepreneurs</span>
+              </div>
+
+              <div class="eco-node node-innovators">
+                <div class="eco-node-circle eco-purple">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                </div>
+                <span class="eco-node-label">Innovators</span>
+              </div>
+
+              <div class="eco-node node-sponsors">
+                <div class="eco-node-circle eco-teal">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                </div>
+                <span class="eco-node-label">Sponsors</span>
+              </div>
+
+              <div class="eco-node node-students">
+                <div class="eco-node-circle eco-blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                </div>
+                <span class="eco-node-label">Students</span>
+              </div>
+
+              <div class="eco-node node-investors">
+                <div class="eco-node-circle eco-violet">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                </div>
+                <span class="eco-node-label">Investors</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <p class="hero-description">
-          The premier gateway connecting bold visionary entrepreneurs with accredited investors, venture partners, and established companies. Where breakthrough concepts transform into funded realities.
-        </p>
+        <!-- Scroll Up / Continue Cue -->
+        <button type="button" id="btn-scroll-to-auth" class="scroll-cue-btn" aria-label="Scroll to Sign Up or Login options">
+          <span>Scroll up to Sign Up / Login</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
 
-        <div class="entrance-actions entrance-dual-actions">
-          <button id="btn-entrance-signup" class="btn-glow-primary btn-large">
-            <span>🚀 Sign Up — Create a New Account</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
+      <!-- STAGE 2: SIGN UP / LOGIN OPTIONS (REVEALED ON SCROLL) -->
+      <div id="entrance-auth-stage" class="entrance-auth-stage">
+        <div class="entrance-content glass-card-epic reveal-card" id="entrance-options-card">
+          <div class="brand-badge">
+            <span class="pulse-dot"></span>
+            <span>Next-Gen Innovation Ecosystem</span>
+          </div>
+
+          <div class="brand-hero">
+            <div class="logo-emblem">
+              <svg viewBox="0 0 110 100" class="brand-svg">
+                <path d="M16 88 C10 88 8 83 8 76 L8 24 C8 14 15 10 23 10 C28 10 32 13 32 22 L32 78 C32 84 26 88 16 88 Z" fill="url(#n-left-grad)" />
+                <path d="M94 12 C100 12 102 17 102 24 L102 76 C102 86 95 90 87 90 C82 90 78 87 78 78 L78 22 C78 16 84 12 94 12 Z" fill="url(#n-right-grad)" />
+                <path d="M14 18 C17 11 26 10 34 19 L94 79 C99 84 96 90 87 90 C81 90 76 87 70 80 L14 26 C11 23 12 20 14 18 Z" fill="url(#n-diag-grad)" />
+              </svg>
+            </div>
+            <h2 class="brand-title">NEXORA</h2>
+            <p class="brand-tagline">Ideas Meet Opportunity</p>
+          </div>
+
+          <p class="hero-description">
+            The premier gateway connecting bold visionary entrepreneurs with accredited investors, venture partners, and established companies. Where breakthrough concepts transform into funded realities.
+          </p>
+
+          <div class="entrance-actions entrance-dual-actions">
+            <button id="btn-entrance-signup" class="btn-glow-primary btn-large">
+              <span>🚀 Sign Up — Create a New Account</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button id="btn-entrance-login" class="btn-secondary-glow btn-large">
+              <span>💼 Login — Already Have an Account</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" id="btn-scroll-to-top" class="btn-back-showcase">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="18 15 12 9 6 15"></polyline>
             </svg>
-          </button>
-          <button id="btn-entrance-login" class="btn-secondary-glow btn-large">
-            <span>💼 Login — Already Have an Account</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
+            <span>Back to Showcase</span>
           </button>
         </div>
       </div>

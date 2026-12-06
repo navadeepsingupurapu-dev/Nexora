@@ -360,11 +360,58 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
-  // 5. ENTRANCE SCREEN & INSTANT ACTION ROUTING
+  // 5. ENTRANCE SHOWCASE, SCROLL-TO-AUTH & INSTANT ACTION ROUTING
   // --------------------------------------------------------------------------
   const btnEntranceSignup = document.getElementById('btn-entrance-signup');
   const btnEntranceLogin = document.getElementById('btn-entrance-login');
   const btnEnterNexora = document.getElementById('btn-enter-nexora');
+  const btnScrollToAuth = document.getElementById('btn-scroll-to-auth');
+  const btnScrollToTop = document.getElementById('btn-scroll-to-top');
+  const entranceAuthStage = document.getElementById('entrance-auth-stage');
+  const entranceOptionsCard = document.getElementById('entrance-options-card');
+
+  function scrollToEntranceAuthOptions() {
+    if (entranceOptionsCard) entranceOptionsCard.classList.add('revealed');
+    if (entranceAuthStage) {
+      entranceAuthStage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  if (btnScrollToAuth) {
+    btnScrollToAuth.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToEntranceAuthOptions();
+    });
+  }
+
+  if (btnScrollToTop) {
+    btnScrollToTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Reveal Sign Up / Login card smoothly as user scrolls into Stage 2
+  if (entranceOptionsCard) {
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entranceOptionsCard.classList.add('revealed');
+          }
+        });
+      }, { threshold: 0.18 });
+      revealObserver.observe(entranceOptionsCard);
+    } else {
+      entranceOptionsCard.classList.add('revealed');
+    }
+
+    window.addEventListener('scroll', () => {
+      if (state.currentView === 'view-entrance' && window.scrollY > window.innerHeight * 0.25) {
+        entranceOptionsCard.classList.add('revealed');
+      }
+    }, { passive: true });
+  }
 
   if (btnEntranceSignup) {
     btnEntranceSignup.addEventListener('click', (e) => {
