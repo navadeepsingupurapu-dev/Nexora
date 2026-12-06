@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   const state = {
     currentView: 'view-entrance',
+    viewHistory: [],
     authMode: 'signup', // 'signup' or 'login'
     activeSponsorTab: 'discover',
     activeEntTab: 'my-venture',
@@ -55,6 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginIdentifier = document.getElementById('login-identifier');
   const termsHintMsg = document.getElementById('terms-hint-msg');
   const btnGoogleSignup = document.getElementById('btn-google-signup');
+  const btnGoogleLogin = document.getElementById('btn-google-login');
+  const btnGlobalBack = document.getElementById('btn-global-back');
   const switchToSignup = document.getElementById('switch-to-signup');
 
   // Modals
@@ -67,13 +70,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   // 2.5 AESTHETIC THEME CONTROLLER & SWITCHER
   // --------------------------------------------------------------------------
-  let currentTheme = 'iris';
-  let particleColorA = 'rgba(99, 102, 241, ';
-  let particleColorB = 'rgba(14, 165, 233, ';
+  const THEME_STORAGE_KEY = 'NEXORA_AESTHETIC_THEME_V2';
+  let currentTheme = 'forest';
+  let particleColorA = 'rgba(52, 211, 153, ';
+  let particleColorB = 'rgba(156, 163, 175, ';
 
   function applyTheme(themeName, persist = true) {
-    const validThemes = ['iris', 'sage', 'aurora'];
-    if (!validThemes.includes(themeName)) themeName = 'iris';
+    const validThemes = ['forest', 'iris', 'sage', 'aurora'];
+    if (!validThemes.includes(themeName)) themeName = 'forest';
     currentTheme = themeName;
     document.documentElement.setAttribute('data-theme', themeName);
 
@@ -89,12 +93,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (persist) {
       try {
-        localStorage.setItem('NEXORA_AESTHETIC_THEME', themeName);
+        localStorage.setItem(THEME_STORAGE_KEY, themeName);
       } catch (e) {}
     }
 
     // Set particle color palette
-    if (themeName === 'sage') {
+    if (themeName === 'forest') {
+      particleColorA = 'rgba(52, 211, 153, ';
+      particleColorB = 'rgba(156, 163, 175, ';
+    } else if (themeName === 'sage') {
       particleColorA = 'rgba(13, 148, 136, ';
       particleColorB = 'rgba(5, 150, 105, ';
     } else if (themeName === 'aurora') {
@@ -107,12 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Restore saved theme on startup
+  // Restore saved theme on startup (defaults to dark green & grey mixed 'forest')
   try {
-    const saved = localStorage.getItem('NEXORA_AESTHETIC_THEME') || 'iris';
+    const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'forest';
     applyTheme(saved, false);
   } catch (e) {
-    applyTheme('iris', false);
+    applyTheme('forest', false);
   }
 
   // Bind palette clicks
@@ -200,9 +207,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
-  // 4. VIEW ROUTER (INSTANT TOP-ALIGNED SWITCH, ZERO SCROLL LAG)
+  // 4. VIEW ROUTER & ONE-STEP-BACK NAVIGATION
   // --------------------------------------------------------------------------
-  function switchView(targetViewId) {
+  function updateBackButtonVisibility(viewId) {
+    if (!btnGlobalBack) return;
+    if (!viewId || viewId === 'view-entrance') {
+      btnGlobalBack.classList.add('hidden');
+    } else {
+      btnGlobalBack.classList.remove('hidden');
+    }
+  }
+
+  function switchView(targetViewId, options = {}) {
+    const { pushHistory = true } = options;
+    const prevView = state.currentView;
+
+    if (pushHistory && prevView && prevView !== targetViewId) {
+      if (state.viewHistory[state.viewHistory.length - 1] !== prevView) {
+        state.viewHistory.push(prevView);
+      }
+    }
+
     Object.values(views).forEach(v => {
       if (v) v.classList.remove('active');
     });
@@ -211,12 +236,64 @@ document.addEventListener('DOMContentLoaded', () => {
     if (target) {
       target.classList.add('active');
       state.currentView = targetViewId;
+      updateBackButtonVisibility(targetViewId);
       // Immediate synchronous scroll to top so options appear directly without scrolling
       window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     }
   }
+  window.switchView = switchView;
+
+  function goOneStepBack() {
+    // 1. Inside multi-step Entrepreneur Wizard: step back through wizard steps 5 -> 4 -> 3 -> 2 -> 1
+    if (state.currentView === 'view-entrepreneur-wizard' && state.wizardCurrentStep > 1) {
+      goToWizardStep(state.wizardCurrentStep - 1);
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    // 2. Inside Investor Onboarding Gate: if Option A/B subpanel is open, collapse back to choices
+    if (state.currentView === 'view-sponsor-gate') {
+      const yesOpen = sponsorYesPanel && !sponsorYesPanel.classList.contains('hidden');
+      const noOpen = sponsorNoPanel && !sponsorNoPanel.classList.contains('hidden');
+      if (yesOpen || noOpen) {
+        if (sponsorYesPanel) sponsorYesPanel.classList.add('hidden');
+        if (sponsorNoPanel) sponsorNoPanel.classList.add('hidden');
+        if (btnSponsorYes) btnSponsorYes.style.borderColor = '';
+        if (btnSponsorNo) btnSponsorNo.style.borderColor = '';
+        window.scrollTo(0, 0);
+        return;
+      }
+    }
+
+    // 3. Pop from navigation history if available
+    if (state.viewHistory.length > 0) {
+      const previousView = state.viewHistory.pop();
+      switchView(previousView, { pushHistory: false });
+      return;
+    }
+
+    // 4. Fallback hierarchy if user opened directly into a deep view (e.g. saved session)
+    const fallbackParent = {
+      'view-sponsor-dashboard': 'view-sponsor-gate',
+      'view-entrepreneur-dashboard': 'view-entrepreneur-wizard',
+      'view-sponsor-gate': 'view-journey',
+      'view-entrepreneur-wizard': 'view-journey',
+      'view-journey': 'view-auth',
+      'view-auth': 'view-entrance'
+    };
+    const nextBack = fallbackParent[state.currentView] || 'view-entrance';
+    switchView(nextBack, { pushHistory: false });
+  }
+
+  if (btnGlobalBack) {
+    btnGlobalBack.addEventListener('click', (e) => {
+      e.preventDefault();
+      goOneStepBack();
+    });
+  }
+  updateBackButtonVisibility(state.currentView);
 
   // Toast System
   function showToast(message, type = 'info') {
@@ -414,7 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.NexoraDB.setCurrentUser(user);
       showToast(`Welcome back, ${user.name}!`, 'success');
 
-      if (user.role === 'sponsor') {
+      if (user.role === 'sponsor' || user.role === 'investor') {
         setupSponsorDashboard();
         switchView('view-sponsor-dashboard');
       } else if (user.role === 'entrepreneur') {
@@ -426,37 +503,212 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Google Authentication Button & Modal
-  if (btnGoogleSignup) {
-    btnGoogleSignup.addEventListener('click', () => {
-      if (!signupTermsCheckbox.checked) {
-        showToast('Please check and agree to the Terms & Conditions before Google sign-in.', 'error');
-        signupTermsCheckbox.focus();
+  // Google Authentication Button, Account Chooser & Custom Account Entry
+  const GOOGLE_ACCOUNTS_KEY = 'NEXORA_GOOGLE_ACCOUNTS_V1';
+  const DEFAULT_GOOGLE_ACCOUNTS = [
+    { name: 'Alex Chen', email: 'alex.founder@gmail.com', avatarClass: '' },
+    { name: 'Marcus Vance', email: 'marcus.vance.vc@gmail.com', avatarClass: 'vc' }
+  ];
+
+  const googleAccountsListEl = document.getElementById('google-accounts-list');
+  const formGoogleCustom = document.getElementById('form-google-custom');
+  const googleCustomNameInput = document.getElementById('google-custom-name');
+  const googleCustomEmailInput = document.getElementById('google-custom-email');
+  const errGoogleCustom = document.getElementById('err-google-custom');
+  const btnGoogleBackList = document.getElementById('btn-google-back-list');
+  const btnCloseGoogleModal = document.getElementById('btn-close-google-modal');
+  const btnCancelGoogle = document.getElementById('btn-cancel-google');
+
+  function getSavedGoogleAccounts() {
+    const map = new Map();
+    DEFAULT_GOOGLE_ACCOUNTS.forEach(acc => map.set(acc.email.toLowerCase(), acc));
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(GOOGLE_ACCOUNTS_KEY) || '[]');
+      if (Array.isArray(saved)) {
+        saved.forEach(acc => {
+          if (acc && acc.email) {
+            map.set(acc.email.toLowerCase(), {
+              name: acc.name || acc.email.split('@')[0],
+              email: acc.email,
+              avatarClass: acc.avatarClass || ''
+            });
+          }
+        });
+      }
+    } catch (e) {}
+
+    if (window.NexoraDB && window.NexoraDB.data && Array.isArray(window.NexoraDB.data.users)) {
+      window.NexoraDB.data.users.forEach(u => {
+        if (u.authMethod === 'google' && u.email && !map.has(u.email.toLowerCase())) {
+          map.set(u.email.toLowerCase(), {
+            name: u.name || u.email.split('@')[0],
+            email: u.email,
+            avatarClass: ''
+          });
+        }
+      });
+    }
+
+    return Array.from(map.values());
+  }
+
+  function saveCustomGoogleAccount(name, email) {
+    try {
+      const existing = JSON.parse(localStorage.getItem(GOOGLE_ACCOUNTS_KEY) || '[]');
+      const list = Array.isArray(existing) ? existing : [];
+      const filtered = list.filter(a => a.email && a.email.toLowerCase() !== email.toLowerCase());
+      filtered.unshift({ name, email, avatarClass: '' });
+      localStorage.setItem(GOOGLE_ACCOUNTS_KEY, JSON.stringify(filtered));
+    } catch (e) {}
+  }
+
+  function completeGoogleSignIn(name, email) {
+    if (modalGoogleAuth) modalGoogleAuth.classList.add('hidden');
+    if (signupTermsCheckbox) {
+      signupTermsCheckbox.checked = true;
+      signupTermsCheckbox.dispatchEvent(new Event('change'));
+    }
+
+    const result = window.NexoraDB.registerUser(email, {
+      name,
+      email,
+      method: 'google',
+      googleProfile: { name, email }
+    });
+    const user = result.user;
+    window.NexoraDB.setCurrentUser(user);
+
+    showToast(`Authenticated with Google as ${user.name || name}`, 'success');
+
+    if (!result.isNew && (user.role === 'sponsor' || user.role === 'investor')) {
+      setupSponsorDashboard();
+      switchView('view-sponsor-dashboard');
+    } else if (!result.isNew && user.role === 'entrepreneur') {
+      setupEntrepreneurDashboard();
+      switchView('view-entrepreneur-dashboard');
+    } else {
+      switchView('view-journey');
+    }
+  }
+
+  function renderGoogleAccountChoices() {
+    if (!googleAccountsListEl) return;
+    const accounts = getSavedGoogleAccounts();
+
+    const accountButtonsHTML = accounts.map(acc => {
+      const initial = (acc.name || acc.email || 'G').trim().charAt(0).toUpperCase();
+      return `
+        <button type="button" class="google-account-item" data-google-email="${escapeHTML(acc.email)}" data-google-name="${escapeHTML(acc.name)}">
+          <div class="google-avatar ${acc.avatarClass || ''}">${escapeHTML(initial)}</div>
+          <div class="google-account-details">
+            <span class="google-name">${escapeHTML(acc.name)}</span>
+            <span class="google-email">${escapeHTML(acc.email)}</span>
+          </div>
+          <span class="google-account-arrow" aria-hidden="true">›</span>
+        </button>
+      `;
+    }).join('');
+
+    googleAccountsListEl.innerHTML = accountButtonsHTML + `
+      <button type="button" class="google-account-item google-use-another-btn" id="btn-google-use-another">
+        <div class="google-avatar new">+</div>
+        <div class="google-account-details">
+          <span class="google-name">Use another account</span>
+          <span class="google-email">Enter your own Google email address</span>
+        </div>
+        <span class="google-account-arrow" aria-hidden="true">›</span>
+      </button>
+    `;
+
+    googleAccountsListEl.querySelectorAll('[data-google-email]').forEach(item => {
+      item.addEventListener('click', () => {
+        completeGoogleSignIn(item.dataset.googleName, item.dataset.googleEmail);
+      });
+    });
+
+    const btnUseAnother = document.getElementById('btn-google-use-another');
+    if (btnUseAnother) {
+      btnUseAnother.addEventListener('click', () => {
+        googleAccountsListEl.classList.add('hidden');
+        if (formGoogleCustom) {
+          formGoogleCustom.classList.remove('hidden');
+          if (errGoogleCustom) errGoogleCustom.textContent = '';
+          if (googleCustomNameInput) googleCustomNameInput.focus();
+        }
+      });
+    }
+  }
+
+  function openGoogleChooserModal() {
+    if (!modalGoogleAuth) return;
+    renderGoogleAccountChoices();
+    if (googleAccountsListEl) googleAccountsListEl.classList.remove('hidden');
+    if (formGoogleCustom) formGoogleCustom.classList.add('hidden');
+    modalGoogleAuth.classList.remove('hidden');
+  }
+
+  function closeGoogleChooserModal() {
+    if (!modalGoogleAuth) return;
+    modalGoogleAuth.classList.add('hidden');
+  }
+
+  [btnGoogleSignup, btnGoogleLogin].forEach(btn => {
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openGoogleChooserModal();
+      });
+    }
+  });
+
+  if (btnCancelGoogle) btnCancelGoogle.addEventListener('click', closeGoogleChooserModal);
+  if (btnCloseGoogleModal) btnCloseGoogleModal.addEventListener('click', closeGoogleChooserModal);
+
+  if (modalGoogleAuth) {
+    modalGoogleAuth.addEventListener('click', (e) => {
+      if (e.target === modalGoogleAuth) {
+        closeGoogleChooserModal();
+      }
+    });
+  }
+
+  if (btnGoogleBackList) {
+    btnGoogleBackList.addEventListener('click', () => {
+      if (formGoogleCustom) formGoogleCustom.classList.add('hidden');
+      if (googleAccountsListEl) googleAccountsListEl.classList.remove('hidden');
+    });
+  }
+
+  if (formGoogleCustom) {
+    formGoogleCustom.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const customName = googleCustomNameInput ? googleCustomNameInput.value.trim() : '';
+      const customEmail = googleCustomEmailInput ? googleCustomEmailInput.value.trim() : '';
+      if (errGoogleCustom) errGoogleCustom.textContent = '';
+
+      if (!customName) {
+        if (errGoogleCustom) errGoogleCustom.textContent = 'Please enter your name.';
+        if (googleCustomNameInput) googleCustomNameInput.focus();
         return;
       }
-      modalGoogleAuth.classList.remove('hidden');
+      if (!customEmail || !customEmail.includes('@')) {
+        if (errGoogleCustom) errGoogleCustom.textContent = 'Please enter a valid Google email address.';
+        if (googleCustomEmailInput) googleCustomEmailInput.focus();
+        return;
+      }
+
+      saveCustomGoogleAccount(customName, customEmail);
+      if (googleCustomNameInput) googleCustomNameInput.value = '';
+      if (googleCustomEmailInput) googleCustomEmailInput.value = '';
+      completeGoogleSignIn(customName, customEmail);
     });
   }
 
-  const btnCancelGoogle = document.getElementById('btn-cancel-google');
-  if (btnCancelGoogle) {
-    btnCancelGoogle.addEventListener('click', () => {
-      modalGoogleAuth.classList.add('hidden');
-    });
-  }
-
-  document.querySelectorAll('.google-account-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const email = item.dataset.googleEmail;
-      const name = item.dataset.googleName;
-      modalGoogleAuth.classList.add('hidden');
-
-      const result = window.NexoraDB.registerUser(email, { name, email, method: 'google' });
-      window.NexoraDB.setCurrentUser(result.user);
-
-      showToast(`Authenticated with Google as ${name}`, 'success');
-      switchView('view-journey');
-    });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalGoogleAuth && !modalGoogleAuth.classList.contains('hidden')) {
+      closeGoogleChooserModal();
+    }
   });
 
   // Terms and Privacy Modals
@@ -531,7 +783,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sponsorYesPanel.classList.remove('hidden');
       sponsorNoPanel.classList.add('hidden');
       btnSponsorYes.style.borderColor = 'var(--primary)';
-      btnSponsorNo.style.borderColor = '#cbd5e1';
+      btnSponsorNo.style.borderColor = 'var(--border-glass)';
     });
   }
 
@@ -540,7 +792,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sponsorNoPanel.classList.remove('hidden');
       sponsorYesPanel.classList.add('hidden');
       btnSponsorNo.style.borderColor = 'var(--primary)';
-      btnSponsorYes.style.borderColor = '#cbd5e1';
+      btnSponsorYes.style.borderColor = 'var(--border-glass)';
     });
   }
 
@@ -624,8 +876,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnSponsorLogout) {
     btnSponsorLogout.addEventListener('click', () => {
       window.NexoraDB.logout();
+      state.viewHistory = [];
       showToast('Logged out securely.', 'info');
-      switchView('view-entrance');
+      switchView('view-entrance', { pushHistory: false });
     });
   }
 
@@ -835,7 +1088,7 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = `
       <table style="width:100%; border-collapse: collapse; text-align:left; font-size: 0.9rem;">
         <thead>
-          <tr style="border-bottom: 1px solid #e2e8f0; color: var(--text-muted); font-size:0.75rem; text-transform:uppercase;">
+          <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); font-size:0.75rem; text-transform:uppercase;">
             <th style="padding: 12px 16px;">Venture</th>
             <th style="padding: 12px 16px;">Proposed Support</th>
             <th style="padding: 12px 16px;">Amount / Tranche</th>
@@ -845,11 +1098,11 @@ document.addEventListener('DOMContentLoaded', () => {
         </thead>
         <tbody>
           ${proposals.map(p => `
-            <tr style="border-bottom: 1px solid #f1f5f9;">
+            <tr style="border-bottom: 1px solid var(--border-subtle);">
               <td style="padding: 14px 16px; font-weight:700; color:var(--text-primary);">${escapeHTML(p.ventureTitle)}</td>
               <td style="padding: 14px 16px; color: var(--primary); font-weight:600;">${p.offeredSupport.join(', ')}</td>
               <td style="padding: 14px 16px; color:var(--text-secondary);">${escapeHTML(p.proposedAmount)}</td>
-              <td style="padding: 14px 16px;"><span class="badge" style="background:#ecfdf5; color:#059669; padding:4px 8px; border-radius:4px; font-weight:600;">${p.status}</span></td>
+              <td style="padding: 14px 16px;"><span class="badge" style="background:var(--emerald-light); color:var(--emerald); padding:4px 8px; border-radius:4px; font-weight:600;">${p.status}</span></td>
               <td style="padding: 14px 16px;">
                 <button class="btn-secondary-glow" style="padding:4px 10px; font-size:0.75rem;" onclick="openChatForVenture('${p.ventureId}')">Open Thread</button>
               </td>
@@ -908,7 +1161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const msgs = window.NexoraDB.getMessages(ventureId);
 
     container.innerHTML = `
-      <div style="padding:14px 18px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; background:#ffffff;">
+      <div style="padding:14px 18px; border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; background:var(--bg-surface);">
         <div>
           <h4 style="color:var(--text-primary); font-size:1.05rem; font-weight:700;">${escapeHTML(venture.title)}</h4>
           <span style="font-size:0.78rem; color:var(--text-muted);">Founder: ${escapeHTML(venture.founderName)}</span>
@@ -1371,8 +1624,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnEntLogout) {
     btnEntLogout.addEventListener('click', () => {
       window.NexoraDB.logout();
+      state.viewHistory = [];
       showToast('Logged out securely.', 'info');
-      switchView('view-entrance');
+      switchView('view-entrance', { pushHistory: false });
     });
   }
 
@@ -1439,17 +1693,17 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div class="grid-form two-cols" style="gap:20px;">
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
+          <div style="background:var(--bg-surface-subtle); border:1px solid var(--border-subtle); border-radius:12px; padding:18px;">
             <h4 style="color:var(--primary); margin-bottom:8px; font-weight:700;">Problem Statement</h4>
             <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">${escapeHTML(venture.problem || 'Not specified')}</p>
           </div>
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
+          <div style="background:var(--bg-surface-subtle); border:1px solid var(--border-subtle); border-radius:12px; padding:18px;">
             <h4 style="color:var(--primary); margin-bottom:8px; font-weight:700;">Proposed Solution</h4>
             <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">${escapeHTML(venture.solution || 'Not specified')}</p>
           </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; padding-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-subtle); padding-top:16px;">
           <div style="font-size:0.85rem; color:var(--text-muted);">
             Shield Status: <strong>${venture.confidentialProtected ? '🔒 Strict Confidentiality Active' : '🌐 Public Preview'}</strong>
           </div>
@@ -1544,13 +1798,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     container.innerHTML = requests.map(r => `
-      <div class="glass-card" style="display:flex; flex-direction:column; gap:12px; border-color:#e2e8f0;">
+      <div class="glass-card" style="display:flex; flex-direction:column; gap:12px; border-color:var(--border-subtle);">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h4 style="font-size:1.1rem; color:var(--text-primary); font-weight:700;">${escapeHTML(r.sponsorName || r.investorName || 'Accredited Investor')}</h4>
-          <span class="badge" style="background:#ecfdf5; color:#059669; font-size:0.75rem; padding:4px 8px; border-radius:4px; font-weight:600;">${r.status}</span>
+          <span class="badge" style="background:var(--emerald-light); color:var(--emerald); font-size:0.75rem; padding:4px 8px; border-radius:4px; font-weight:600;">${r.status}</span>
         </div>
         <div style="font-size:0.85rem; color:var(--primary); font-weight:600;">Support: ${r.offeredSupport.join(', ')} • ${escapeHTML(r.proposedAmount)}</div>
-        <p style="font-size:0.88rem; color:var(--text-secondary); background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:8px;">"${escapeHTML(r.message)}"</p>
+        <p style="font-size:0.88rem; color:var(--text-secondary); background:var(--bg-surface-subtle); border:1px solid var(--border-subtle); padding:10px 14px; border-radius:8px;">"${escapeHTML(r.message)}"</p>
         <div style="display:flex; justify-content:flex-end;">
           <button class="btn-glow-primary" style="padding:6px 14px; font-size:0.82rem;" onclick="openChatForVenture('${r.ventureId}', 'entrepreneur')">
             Reply via Encrypted Chat
@@ -1625,19 +1879,19 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div class="grid-form two-cols">
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
+          <div style="background:var(--bg-surface-subtle); border:1px solid var(--border-subtle); border-radius:12px; padding:18px;">
             <h4 style="color:var(--primary); margin-bottom:8px; font-weight:700;">Problem Statement</h4>
             <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">${escapeHTML(venture.problem)}</p>
           </div>
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
+          <div style="background:var(--bg-surface-subtle); border:1px solid var(--border-subtle); border-radius:12px; padding:18px;">
             <h4 style="color:var(--primary); margin-bottom:8px; font-weight:700;">Proposed Solution</h4>
             <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">${escapeHTML(venture.solution)}</p>
           </div>
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
+          <div style="background:var(--bg-surface-subtle); border:1px solid var(--border-subtle); border-radius:12px; padding:18px;">
             <h4 style="color:var(--primary); margin-bottom:8px; font-weight:700;">Beneficiaries & Market</h4>
             <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">${escapeHTML(venture.beneficiaries)}</p>
           </div>
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
+          <div style="background:var(--bg-surface-subtle); border:1px solid var(--border-subtle); border-radius:12px; padding:18px;">
             <h4 style="color:var(--primary); margin-bottom:8px; font-weight:700;">Unique Competitive Edge</h4>
             <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">${escapeHTML(venture.uniqueValue)}</p>
           </div>
@@ -1666,7 +1920,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; padding-top:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-subtle); padding-top:18px;">
           <button class="btn-outline-back" id="btn-close-detail-inner">Close Overview</button>
           <button class="btn-glow-primary" id="btn-open-express-from-modal">
             <span>Submit Investment Proposal</span>
@@ -1762,12 +2016,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Check initial session
   const activeSession = window.NexoraDB.getCurrentUser();
   if (activeSession) {
-    if (activeSession.role === 'sponsor') {
+    if (activeSession.role === 'sponsor' || activeSession.role === 'investor') {
       setupSponsorDashboard();
-      switchView('view-sponsor-dashboard');
+      switchView('view-sponsor-dashboard', { pushHistory: false });
     } else if (activeSession.role === 'entrepreneur') {
       setupEntrepreneurDashboard();
-      switchView('view-entrepreneur-dashboard');
+      switchView('view-entrepreneur-dashboard', { pushHistory: false });
     }
   }
 });
