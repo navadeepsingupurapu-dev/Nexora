@@ -1044,8 +1044,8 @@ html {
   overflow: hidden;
 }
 
-/* Entrance-Only Background Aura: Sponsor & Student Walking/Discussing */
-.entrance-duo-aura-layer {
+/* Entrance-Only Background Aura: Website Logo Emblem */
+.entrance-logo-aura-layer {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -1054,35 +1054,32 @@ html {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  animation: duoAuraFadeIn 1.4s ease-out 0.25s forwards;
-  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 56%, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0) 86%);
-  mask-image: radial-gradient(ellipse 76% 78% at 50% 56%, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0) 86%);
+  animation: logoAuraFadeIn 1.3s ease-out 0.15s forwards;
+  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 85%);
+  mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 85%);
 }
 
-.entrance-duo-aura-svg {
-  width: min(940px, 100%);
+.entrance-logo-aura-svg {
+  width: min(560px, 85vw);
   height: auto;
-  max-height: 85vh;
-  opacity: 0.82;
-  mix-blend-mode: screen;
-  filter: drop-shadow(0 0 28px rgba(0, 0, 0, 0.45));
-  animation: duoGentleDrift 10s ease-in-out infinite alternate;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 36px rgba(99, 102, 241, 0.25));
+  animation: logoAuraPulse 7s ease-in-out infinite alternate;
 }
 
-@keyframes duoAuraFadeIn {
-  from { opacity: 0; transform: translateY(16px) scale(0.97); }
-  to   { opacity: 0.85; transform: translateY(0) scale(1); }
+@keyframes logoAuraFadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 0.95; transform: scale(1); }
 }
 
-@keyframes duoGentleDrift {
-  0%   { transform: translateX(-5px) translateY(0); }
-  100% { transform: translateX(5px) translateY(-5px); }
+@keyframes logoAuraPulse {
+  0%   { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.04) translateY(-6px); }
 }
 
-[data-theme="amber"] .entrance-duo-aura-svg {
-  mix-blend-mode: normal;
-  opacity: 0.42;
-  filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.35));
+[data-theme="amber"] .entrance-logo-aura-svg {
+  opacity: 0.65;
+  filter: drop-shadow(0 0 24px rgba(0, 0, 0, 0.22));
 }
 
 .showcase-grid {

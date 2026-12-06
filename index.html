@@ -79,58 +79,37 @@
 
       <!-- STAGE 1: ANIMATED OPENING LOGO & LIGHTBULB ECOSYSTEM SHOWCASE -->
       <div id="entrance-showcase" class="entrance-showcase">
-        <!-- Entrance-Only Neat Background Aura: Well-Dressed Sponsor & 20-Year-Old Student Walking & Discussing -->
-        <div class="entrance-duo-aura-layer" aria-hidden="true">
-          <svg viewBox="0 0 900 520" class="entrance-duo-aura-svg" preserveAspectRatio="xMidYMid meet">
+        <!-- Entrance-Only Background Aura: Website Logo Emblem -->
+        <div class="entrance-logo-aura-layer" aria-hidden="true">
+          <svg viewBox="0 0 220 200" class="entrance-logo-aura-svg" preserveAspectRatio="xMidYMid meet">
             <defs>
-              <!-- Soft Ambient Backlight Halo -->
-              <radialGradient id="duo-aura-halo" cx="50%" cy="50%" r="44%">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.26" />
-                <stop offset="45%" stop-color="var(--text-accent)" stop-opacity="0.16" />
+              <radialGradient id="logo-aura-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--text-accent)" stop-opacity="0.34" />
+                <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.14" />
                 <stop offset="100%" stop-color="#000000" stop-opacity="0" />
               </radialGradient>
-
-              <!-- Smooth Top-to-Bottom Body Fade -->
-              <linearGradient id="duo-body-fade" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="var(--text-primary)" stop-opacity="0.32" />
-                <stop offset="60%" stop-color="var(--text-primary)" stop-opacity="0.22" />
-                <stop offset="86%" stop-color="var(--text-accent)" stop-opacity="0.08" />
-                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
-              </linearGradient>
-
-              <!-- Uniform Soft Outer Aura Filter (follows exact figure contours) -->
-              <filter id="duo-exact-aura" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="9" />
+              <filter id="logo-aura-blur" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="10" />
               </filter>
-
-              <!-- Master Proportional Silhouettes (Shared by Aura & Figure Layers) -->
-              <g id="duo-master-figures">
-                <!-- LEFT: Well-Dressed Male Sponsor (360px tall, 1:8 natural proportions, tailored blazer & stride) -->
-                <!-- Head & Neat Hair -->
-                <path d="M391 100 C401 100 409 108 408 121 C408 131 403 141 395 144 L394 156 L378 156 L378 142 C373 135 372 125 373 116 C374 105 381 100 391 100 Z" />
-                <!-- Tailored Suit Torso + Gesturing Inner Arm + Relaxed Outer Arm with Slim Folio -->
-                <path d="M376 155 L396 155 C414 156 426 163 431 176 L437 215 L458 205 C462 203 466 206 465 210 C464 214 459 217 454 219 L434 230 C430 232 426 230 424 225 L419 205 L418 276 L359 276 L357 205 L351 258 L351 286 C351 292 341 292 340 286 L341 258 L347 177 C351 163 362 156 376 155 Z" />
-                <!-- Sponsor Tailored Trousers Walking Stride -->
-                <path d="M359 275 L418 275 L425 446 C425 453 414 454 412 447 L389 322 L363 447 C361 454 350 453 351 446 Z" />
-
-                <!-- RIGHT: 20-Year-Old Student (344px tall, slimmer youthful build, smart-casual jacket & slim stride) -->
-                <!-- Head & Youthful Hair -->
-                <path d="M518 114 C528 114 535 122 534 134 C533 144 529 152 522 156 L522 167 L506 167 L506 155 C500 148 499 138 500 129 C502 119 509 114 518 114 Z" />
-                <!-- Smart-Casual Jacket + Subtle Slim Backpack + Discussing Inner Arm -->
-                <path d="M504 166 L524 166 C539 167 550 174 555 186 C562 190 565 202 563 226 C562 238 559 246 555 248 L560 278 C561 284 551 286 549 279 L544 252 L542 282 L491 282 L491 215 L483 228 C480 233 474 233 470 229 L463 219 C460 215 464 210 468 212 L476 218 L484 186 C488 174 494 167 504 166 Z" />
-                <!-- Student Slim Trousers Walking Stride -->
-                <path d="M491 281 L542 281 L549 446 C550 453 539 454 537 447 L516 326 L491 447 C489 454 479 453 480 446 Z" />
+              <g id="nexora-logo-aura-shape">
+                <path d="M32 176 C20 176 16 166 16 152 L16 48 C16 28 30 20 46 20 C56 20 64 26 64 44 L64 156 C64 168 52 176 32 176 Z" />
+                <path d="M188 24 C200 24 204 34 204 48 L204 152 C204 172 190 180 174 180 C164 180 156 174 156 156 L156 44 C156 32 168 24 188 24 Z" />
+                <path d="M28 36 C34 22 52 20 68 38 L188 158 C198 168 192 180 174 180 C162 180 152 174 140 160 L28 52 C22 46 24 40 28 36 Z" />
               </g>
             </defs>
 
-            <!-- Soft Backlight Glow -->
-            <ellipse cx="452" cy="268" rx="260" ry="200" fill="url(#duo-aura-halo)" />
+            <!-- Soft Radial Backlight -->
+            <circle cx="110" cy="100" r="98" fill="url(#logo-aura-halo)" />
 
-            <!-- Exact Contoured Luminous Aura -->
-            <use href="#duo-master-figures" filter="url(#duo-exact-aura)" fill="var(--text-accent)" opacity="0.52" />
+            <!-- Outer Blurred Logo Aura -->
+            <use href="#nexora-logo-aura-shape" filter="url(#logo-aura-blur)" fill="var(--text-accent)" opacity="0.45" />
 
-            <!-- Crisp, Neat Silhouette Core -->
-            <use href="#duo-master-figures" fill="url(#duo-body-fade)" />
+            <!-- Crisp Translucent Logo Watermark -->
+            <g opacity="0.18">
+              <path d="M32 176 C20 176 16 166 16 152 L16 48 C16 28 30 20 46 20 C56 20 64 26 64 44 L64 156 C64 168 52 176 32 176 Z" fill="#8b5cf6" />
+              <path d="M188 24 C200 24 204 34 204 48 L204 152 C204 172 190 180 174 180 C164 180 156 174 156 156 L156 44 C156 32 168 24 188 24 Z" fill="#38bdf8" />
+              <path d="M28 36 C34 22 52 20 68 38 L188 158 C198 168 192 180 174 180 C162 180 152 174 140 160 L28 52 C22 46 24 40 28 36 Z" fill="#6366f1" />
+            </g>
           </svg>
         </div>
 
