@@ -79,6 +79,79 @@
 
       <!-- STAGE 1: ANIMATED OPENING LOGO & LIGHTBULB ECOSYSTEM SHOWCASE -->
       <div id="entrance-showcase" class="entrance-showcase">
+        <!-- Entrance-Only Background Aura: Well-Dressed Sponsor & 20-Year-Old Student Walking & Discussing -->
+        <div class="entrance-duo-aura-layer" aria-hidden="true">
+          <svg viewBox="0 0 900 520" class="entrance-duo-aura-svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <radialGradient id="duo-aura-halo" cx="50%" cy="54%" r="48%">
+                <stop offset="0%" stop-color="var(--text-accent)" stop-opacity="0.34" />
+                <stop offset="48%" stop-color="#fde047" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="duo-silhouette-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--text-primary)" stop-opacity="0.30" />
+                <stop offset="65%" stop-color="var(--text-accent)" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="var(--text-primary)" stop-opacity="0.03" />
+              </linearGradient>
+              <linearGradient id="duo-rim-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72" />
+                <stop offset="50%" stop-color="var(--text-accent)" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22" />
+              </linearGradient>
+              <filter id="duo-aura-blur" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+            </defs>
+
+            <!-- Soft Radial Aura Glow Behind Duo -->
+            <ellipse cx="450" cy="285" rx="290" ry="205" fill="url(#duo-aura-halo)" />
+
+            <!-- Blurred Outer Aura Silhouette -->
+            <g filter="url(#duo-aura-blur)" opacity="0.55" fill="var(--text-accent)">
+              <!-- Sponsor Glow -->
+              <circle cx="390" cy="112" r="24" />
+              <path d="M352 150 C366 138 416 138 432 152 L448 214 L436 286 L422 444 L398 444 L392 318 L374 442 L350 442 L358 280 L338 228 Z" />
+              <!-- Student Glow -->
+              <circle cx="518" cy="128" r="22" />
+              <path d="M482 162 C496 150 544 152 558 166 L572 228 L556 292 L572 442 L548 442 L522 324 L498 442 L476 442 L494 290 L476 230 Z" />
+            </g>
+
+            <!-- Crisp Translucent Duo Walking & Discussing -->
+            <g fill="url(#duo-silhouette-fill)" stroke="url(#duo-rim-stroke)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <!-- LEFT FIGURE: Well-Dressed Older Male Sponsor / Investor (Suit, Lapel, Tie, Briefcase, Mentoring Gesture) -->
+              <!-- Head & Hair -->
+              <path d="M372 106 C372 90 385 81 398 83 C412 85 418 96 417 110 C417 120 412 130 404 134 L403 144 L382 144 L381 131 C375 125 372 117 372 106 Z" />
+              <!-- Tailored Suit Jacket & Shoulders -->
+              <path d="M342 164 C354 148 374 142 394 142 C414 142 431 150 440 166 L456 218 L478 198 C482 194 488 196 488 202 C488 206 484 212 478 216 L452 242 C447 246 440 245 436 239 L428 220 L432 292 L354 292 L356 218 L344 268 L350 286 L332 288 L324 252 Z" />
+              <!-- Suit Collar, Lapels & Tie Hint -->
+              <path d="M384 144 L394 198 L404 144 M394 154 L394 214" fill="none" stroke="url(#duo-rim-stroke)" stroke-width="1.5" opacity="0.85" />
+              <!-- Slim Briefcase Held in Left Hand -->
+              <rect x="308" y="284" width="38" height="27" rx="4" />
+              <path d="M320 284 L320 278 C320 276 334 276 334 278 L334 284" fill="none" />
+              <!-- Sponsor Walking Trousers Stride -->
+              <path d="M356 292 L344 438 C344 445 358 446 364 439 L390 330 L414 438 C416 445 430 445 434 437 L430 292 Z" />
+
+              <!-- RIGHT FIGURE: 20-Year-Old Student / Young Innovator (Smart-Casual Jacket, Backpack, Notebook/Tablet, Animatedly Discussing) -->
+              <!-- Youthful Head & Swept Hair -->
+              <path d="M498 122 C499 107 510 98 524 100 C538 102 545 113 543 127 C542 137 535 145 527 148 L527 158 L507 158 L506 146 C500 140 498 131 498 122 Z" />
+              <!-- Smart-Casual Open Jacket & Backpack Contour -->
+              <path d="M474 176 C484 160 502 155 519 156 C537 157 552 164 561 179 L576 244 C578 251 572 257 565 256 L555 253 L555 298 L490 298 L488 228 L466 212 C461 208 461 200 467 197 L485 206 Z" />
+              <!-- Backpack Strap & Pack Silhouette -->
+              <path d="M554 174 C568 178 577 192 577 212 L575 252 L558 252" fill="none" stroke="url(#duo-rim-stroke)" stroke-width="1.5" opacity="0.75" />
+              <!-- Notebook / Tablet Held While Discussing -->
+              <polygon points="458,216 485,204 491,226 464,238" />
+              <!-- Student Walking Stride -->
+              <path d="M492 298 L472 436 C470 443 484 446 490 439 L520 330 L554 438 C557 445 572 443 570 435 L552 298 Z" />
+            </g>
+
+            <!-- Soft Discussion Spark Arc Between Them -->
+            <path d="M430 120 Q458 92 490 124" fill="none" stroke="url(#duo-rim-stroke)" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.7" />
+            <circle cx="458" cy="105" r="4" fill="#fef08a" opacity="0.85" />
+            <circle cx="445" cy="113" r="2.2" fill="var(--text-accent)" opacity="0.7" />
+            <circle cx="473" cy="113" r="2.2" fill="var(--text-accent)" opacity="0.7" />
+          </svg>
+        </div>
+
         <div class="showcase-grid">
 
           <!-- Left: Nexora Folded-N Logo, Tagline & Innovate | Connect | Grow -->

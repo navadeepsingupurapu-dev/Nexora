@@ -1041,6 +1041,46 @@ html {
   gap: 28px;
   padding: 76px 10px 32px;
   position: relative;
+  overflow: hidden;
+}
+
+/* Entrance-Only Background Aura: Sponsor & Student Walking/Discussing */
+.entrance-duo-aura-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  animation: duoAuraFadeIn 1.4s ease-out 0.25s forwards;
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 56%, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0) 86%);
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 56%, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0) 86%);
+}
+
+.entrance-duo-aura-svg {
+  width: min(920px, 100%);
+  height: auto;
+  max-height: 82vh;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 26px rgba(0, 0, 0, 0.55));
+  animation: duoGentleDrift 9s ease-in-out infinite alternate;
+}
+
+@keyframes duoAuraFadeIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 0.9; transform: translateY(0) scale(1); }
+}
+
+@keyframes duoGentleDrift {
+  0%   { transform: translateX(-6px) translateY(0); }
+  100% { transform: translateX(6px) translateY(-6px); }
+}
+
+[data-theme="amber"] .entrance-duo-aura-svg {
+  opacity: 0.48;
+  filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.35));
 }
 
 .showcase-grid {
@@ -1049,6 +1089,8 @@ html {
   grid-template-columns: 1.05fr 1fr;
   align-items: center;
   gap: 42px;
+  position: relative;
+  z-index: 2;
 }
 
 /* Left Brand Column */
@@ -1319,6 +1361,8 @@ html {
 
 /* Scroll Cue Pill */
 .scroll-cue-btn {
+  position: relative;
+  z-index: 2;
   font-family: inherit;
   display: inline-flex;
   align-items: center;
